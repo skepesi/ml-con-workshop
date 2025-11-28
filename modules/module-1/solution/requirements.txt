@@ -4,7 +4,7 @@
 # Core ML frameworks
 transformers>=4.35.0
 torch>=2.0.0
-torchvision
+torchvision>=0.15.2
 datasets>=2.14.0
 accelerate>=0.26.0
 

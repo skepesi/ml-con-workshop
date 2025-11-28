@@ -43,7 +43,7 @@ def compute_metrics(eval_pred):
 
     accuracy = accuracy_score(labels, predictions)
     precision, recall, f1, _ = precision_recall_fscore_support(
-        labels, predictions, average='binary'
+        labels, predictions, average='binary', zero_division=0
     )
 
     return {
@@ -211,7 +211,7 @@ def log_model_to_mlflow(model, tokenizer):
     # SOLUTION TODO 7: Log the model and tokenizer to MLflow
     mlflow.transformers.log_model(
         transformers_model={"model": model, "tokenizer": tokenizer},
-        artifact_path="model",
+        name="model",
         task="text-classification"
     )
 
@@ -257,7 +257,7 @@ def train_and_register_model(version_name: str, epochs: int, accuracy: float, mo
         # Register model in Model Registry
         mlflow.transformers.log_model(
             transformers_model=model,
-            artifact_path="model",
+            name="model",
             registered_model_name=model_name
         )
 

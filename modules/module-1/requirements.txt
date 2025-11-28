@@ -6,6 +6,7 @@ transformers>=4.35.0
 torch>=2.0.0
 datasets>=2.14.0
 accelerate>=0.26.0
+torchvision>=0.15.2
 
 # MLflow for experiment tracking
 mlflow>=2.8.0
